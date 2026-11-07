@@ -1,0 +1,9 @@
+G08 owner results for group 2's incidents (7 November 2026)
+INC1: backup.sh with PGDATABASE unset -> exit 2; canteendb -> database does not exist; canteen_db -> dump written.
+      backup.ps1 on PC: Backup OK 33500 bytes (x2); scheduled task LastTaskResult 0, third dump written.
+INC2: canteen_app has USAGE and SELECT on all 7 sequences after setup; registration and order inserts succeed.
+INC3: duplicate menu items inserted before fix; after migration 003 constraint uq_menu_item_vendor_name exists;
+      web client shows "This vendor already has a menu item named 'test'".
+INC4: 600002 orders / 2400002 order items. 1-day vendor report 273 ms -> 45 ms; student history 31.4 ms -> 0.049 ms;
+      30-day top items 583 -> 511 ms; daily 503 -> 461 ms; vendor queue 48 -> 45 ms. See the two before/after files.
+INC5: script 07 as written: postgres and template1 CONNECT false for a PUBLIC-only user. Scoped version: only target database changed.

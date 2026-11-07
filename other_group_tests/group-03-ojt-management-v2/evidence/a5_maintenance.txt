@@ -1,0 +1,140 @@
+--- [postgres@ojt_management] select relname,n_live_tup,n_dead_tup,last_vacuum,last_analyze from pg_stat_user_tables order by relname
+       relname        | n_live_tup | n_dead_tup | last_vacuum | last_analyze 
+----------------------+------------+------------+-------------+--------------
+ academic_supervisors |          1 |          0 |             | 
+ attendance           |          0 |          0 |             | 
+ audit_log            |          0 |          0 |             | 
+ companies            |          1 |          0 |             | 
+ company_supervisors  |          1 |          0 |             | 
+ evaluations          |          0 |          0 |             | 
+ ojt_applications     |          0 |          0 |             | 
+ ojt_placements       |          0 |          0 |             | 
+ requirements         |          3 |          0 |             | 
+ student_requirements |          1 |          4 |             | 
+ students             |          1 |          0 |             | 
+ users                |          5 |          2 |             | 
+(12 rows)
+
+
+--- [postgres@ojt_management] ANALYZE
+ANALYZE
+
+--- [postgres@ojt_management] VACUUM (VERBOSE, ANALYZE) public.users
+INFO:  vacuuming "ojt_management.public.users"
+INFO:  finished vacuuming "ojt_management.public.users": index scans: 1
+pages: 0 removed, 1 remain, 1 scanned (100.00% of total), 0 eagerly scanned
+tuples: 2 removed, 5 remain, 0 are dead but not yet removable
+removable cutoff: 4553, which was 0 XIDs old when operation ended
+new relfrozenxid: 4491, which is 41 XIDs ahead of previous value
+frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+visibility map: 1 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan needed: 1 pages from table (100.00% of total) had 2 dead item identifiers removed
+index "users_pkey": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "users_username_key": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+index "users_email_key": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 0.000 MB/s, avg write rate: 7.210 MB/s
+buffer usage: 96 hits, 0 reads, 4 dirtied
+WAL usage: 10 records, 4 full page images, 33560 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+INFO:  vacuuming "ojt_management.pg_toast.pg_toast_32409"
+INFO:  finished vacuuming "ojt_management.pg_toast.pg_toast_32409": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total), 0 eagerly scanned
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 4553, which was 0 XIDs old when operation ended
+new relfrozenxid: 4553, which is 103 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+visibility map: 0 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 12.683 MB/s, avg write rate: 0.000 MB/s
+buffer usage: 27 hits, 1 reads, 0 dirtied
+WAL usage: 1 records, 0 full page images, 258 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+INFO:  analyzing "public.users"
+INFO:  "users": scanned 1 of 1 pages, containing 5 live rows and 0 dead rows; 5 rows in sample, 5 estimated total rows
+INFO:  finished analyzing table "ojt_management.public.users"
+avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s
+buffer usage: 371 hits, 0 reads, 0 dirtied
+WAL usage: 16 records, 0 full page images, 1514 bytes, 0 buffers full
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+VACUUM
+
+--- [postgres@ojt_management] select relname,n_live_tup,n_dead_tup,last_vacuum,last_analyze from pg_stat_user_tables order by relname
+       relname        | n_live_tup | n_dead_tup |          last_vacuum          |         last_analyze          
+----------------------+------------+------------+-------------------------------+-------------------------------
+ academic_supervisors |          1 |          0 |                               | 2026-11-07 21:29:22.074938+08
+ attendance           |          0 |          0 |                               | 2026-11-07 21:29:22.089528+08
+ audit_log            |          0 |          0 |                               | 2026-11-07 21:29:22.075772+08
+ companies            |          1 |          0 |                               | 2026-11-07 21:29:22.227404+08
+ company_supervisors  |          1 |          0 |                               | 2026-11-07 21:29:22.228836+08
+ evaluations          |          0 |          0 |                               | 2026-11-07 21:29:22.090088+08
+ ojt_applications     |          0 |          0 |                               | 2026-11-07 21:29:22.085282+08
+ ojt_placements       |          0 |          0 |                               | 2026-11-07 21:29:22.22994+08
+ requirements         |          3 |          0 |                               | 2026-11-07 21:29:22.22587+08
+ student_requirements |          1 |          4 |                               | 2026-11-07 21:29:22.08414+08
+ students             |          1 |          0 |                               | 2026-11-07 21:29:22.07286+08
+ users                |          5 |          0 | 2026-11-07 21:29:22.291614+08 | 2026-11-07 21:29:22.294362+08
+(12 rows)
+
+
+--- [postgres@ojt_management] EXPLAIN select s.student_number, c.company_name, a.status from ojt_applications a join students s using(student_id) join companies c using(company_id) where a.status='Pending'
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Nested Loop  (cost=0.00..2.04 rows=1 width=78)
+   Join Filter: (a.company_id = c.company_id)
+   ->  Nested Loop  (cost=0.00..1.02 rows=1 width=72)
+         Join Filter: (a.student_id = s.student_id)
+         ->  Seq Scan on ojt_applications a  (cost=0.00..0.00 rows=1 width=66)
+               Filter: ((status)::text = 'Pending'::text)
+         ->  Seq Scan on students s  (cost=0.00..1.01 rows=1 width=14)
+   ->  Seq Scan on companies c  (cost=0.00..1.01 rows=1 width=14)
+(8 rows)
+
+
+--- [postgres@ojt_management] EXPLAIN (ANALYZE, BUFFERS) select s.student_number, c.company_name, a.status from ojt_applications a join students s using(student_id) join companies c using(company_id) where a.status='Pending'
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.00..2.04 rows=1 width=78) (actual time=0.010..0.011 rows=0.00 loops=1)
+   Join Filter: (a.company_id = c.company_id)
+   ->  Nested Loop  (cost=0.00..1.02 rows=1 width=72) (actual time=0.010..0.010 rows=0.00 loops=1)
+         Join Filter: (a.student_id = s.student_id)
+         ->  Seq Scan on ojt_applications a  (cost=0.00..0.00 rows=1 width=66) (actual time=0.010..0.010 rows=0.00 loops=1)
+               Filter: ((status)::text = 'Pending'::text)
+         ->  Seq Scan on students s  (cost=0.00..1.01 rows=1 width=14) (never executed)
+   ->  Seq Scan on companies c  (cost=0.00..1.01 rows=1 width=14) (never executed)
+ Planning:
+   Buffers: shared hit=270
+ Planning Time: 4.382 ms
+ Execution Time: 0.054 ms
+(12 rows)
+
+
+--- [postgres@ojt_management] select indexname, tablename from pg_indexes where schemaname='public' order by 2,1
+                         indexname                         |      tablename       
+-----------------------------------------------------------+----------------------
+ academic_supervisors_pkey                                 | academic_supervisors
+ academic_supervisors_user_id_key                          | academic_supervisors
+ attendance_pkey                                           | attendance
+ attendance_placement_id_attendance_date_key               | attendance
+ audit_log_pkey                                            | audit_log
+ companies_company_name_key                                | companies
+ companies_pkey                                            | companies
+ company_supervisors_pkey                                  | company_supervisors
+ company_supervisors_user_id_key                           | company_supervisors
+ evaluations_pkey                                          | evaluations
+ ojt_applications_application_id_student_id_company_id_key | ojt_applications
+ ojt_applications_pkey                                     | ojt_applications
+ ojt_placements_application_id_key                         | ojt_placements
+ ojt_placements_pkey                                       | ojt_placements
+ requirements_pkey                                         | requirements
+ requirements_title_key                                    | requirements
+ student_requirements_pkey                                 | student_requirements
+ student_requirements_student_id_req_id_key                | student_requirements
+ students_pkey                                             | students
+ students_student_number_key                               | students
+ students_user_id_key                                      | students
+ users_email_key                                           | users
+ users_pkey                                                | users
+ users_username_key                                        | users
+(24 rows)
+
+

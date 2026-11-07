@@ -1,0 +1,82 @@
+
+=== F1 setup: part 1 SQL from the PDF, run as shipped into an empty database ===
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part1_tables.sql:101: ERROR:  syntax error at or near ")"
+LINE 1: );
+        ^
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part1_tables.sql:175: ERROR:  syntax error at or near "“Çï"
+LINE 1: “Çï
+        ^
+hidden zero-width character (U+200B) present in part1_tables.sql: True
+=== F2 CHECK allows Verified? ===
+                                                                                        pg_get_constraintdef                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ CHECK (((status)::text = ANY (ARRAY[('Pending'::character varying)::text, ('Submitted'::character varying)::text, ('Approved'::character varying)::text, ('Rejected'::character varying)::text])))
+(1 row)
+
+=== F2 supervisor Verify statement (expect check violation) ===
+BEGIN
+SET
+ERROR:  new row for relation "student_requirements" violates check constraint "student_requirements_status_check"
+DETAIL:  Failing row contains (1, 1, 1, 1, null, Verified, null, 2026-11-07 21:29:02.030236, null).
+=== F3 student UPDATE grants ===
+      table_name      | privilege_type 
+----------------------+----------------
+ attendance           | UPDATE
+ ojt_applications     | UPDATE
+ student_requirements | UPDATE
+(3 rows)
+
+=== F3 student verifies own attendance and approves own application (expect UPDATE 1, rolled back) ===
+BEGIN
+SET
+UPDATE 2
+UPDATE 1
+ROLLBACK
+=== F4 who the app connects as ===
+ current_user | is_superuser | app_roles_unused_by_app 
+--------------+--------------+-------------------------
+ postgres     | t            |                       5
+(1 row)
+
+=== F5 audit_log rows, triggers, who may write it ===
+ audit_rows | user_triggers | ojt_grants_on_audit_log 
+------------+---------------+-------------------------
+          0 |             0 | ojt_admin:SELECT
+(1 row)
+
+=== F6 FK columns without an index ===
+          t           |      attname       
+----------------------+--------------------
+ company_supervisors  | company_id
+ evaluations          | company_sup_id
+ evaluations          | placement_id
+ ojt_applications     | company_id
+ ojt_applications     | student_id
+ ojt_placements       | academic_sup_id
+ ojt_placements       | company_id
+ ojt_placements       | company_sup_id
+ ojt_placements       | student_id
+ student_requirements | req_id
+ student_requirements | verified_by_sup_id
+(11 rows)
+
+=== F7 (risk) login roles without a password ===
+         rolname         | rolcanlogin | no_password 
+-------------------------+-------------+-------------
+ ojt_academic_supervisor | t           | t
+ ojt_admin               | t           | t
+ ojt_company_supervisor  | t           | t
+ ojt_coordinator         | t           | t
+ ojt_student             | t           | t
+(5 rows)
+
+=== F7 (risk) seeded demo accounts ===
+         username         |        role         
+--------------------------+---------------------
+ demo_admin               | ADMIN
+ demo_student             | STUDENT
+ demo_academic_supervisor | ACADEMIC_SUPERVISOR
+ demo_company_supervisor  | COMPANY_SUPERVISOR
+ demo_ojt_coordinator     | OJT_COORDINATOR
+(5 rows)
+

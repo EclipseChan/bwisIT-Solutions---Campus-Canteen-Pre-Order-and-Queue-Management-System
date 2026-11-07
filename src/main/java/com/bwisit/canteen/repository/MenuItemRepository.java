@@ -8,5 +8,7 @@ import java.util.Optional;
 public interface MenuItemRepository extends JpaRepository<MenuItem, Integer> {
     List<MenuItem> findByVendorIdAndAvailableTrue(Integer vendorId);
     List<MenuItem> findByVendorIdOrderByItemNameAsc(Integer vendorId);
+    boolean existsByVendorIdAndItemName(Integer vendorId, String itemName);
+    boolean existsByVendorIdAndItemNameAndIdNot(Integer vendorId, String itemName, Integer id);
     Optional<MenuItem> findByIdAndVendorId(Integer id, Integer vendorId);
 }

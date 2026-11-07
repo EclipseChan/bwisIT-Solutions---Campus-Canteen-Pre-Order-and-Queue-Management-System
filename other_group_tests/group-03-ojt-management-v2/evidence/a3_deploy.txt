@@ -1,0 +1,136 @@
+run at 11/07/2026 21:16:18
+--- prerequisites (README section 1)
+psql (PostgreSQL) 18.6
+java found: C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin\java.exe
+javac found: C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin\javac.exe
+mvn found: C:\Program Files\Apache\maven\apache-maven-3.9.16\bin\mvn.cmd
+openjdk version "21.0.13" 2026-10-20 LTS
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\Program Files\Apache\maven\apache-maven-3.9.16
+Java version: 21.0.13, vendor: Eclipse Adoptium, runtime: C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot
+--- [postgres@postgres] select version()
+                                 version                                 
+-------------------------------------------------------------------------
+ PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+(1 row)
+
+
+NOTICE:  database "ojt_management" does not exist, skipping
+DROP DATABASE
+--- [postgres@postgres] CREATE DATABASE ojt_management
+CREATE DATABASE
+
+=== PART 1 (tables), run exactly as in the SQL file from the PDF; errors are kept
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part1_tables.sql:101: ERROR:  syntax error at or near ")"
+LINE 1: );
+        ^
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part1_tables.sql:175: ERROR:  syntax error at or near "ΓÇï"
+LINE 1: ΓÇï
+        ^
+=== PART 2 (login roles and grants), run as in the PDF but without the sample INSERT INTO users block (README note: skip it)
+sample INSERT block present in the file: True
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part2_noinsert.sql:5: ERROR:  role "ojt_admin" already exists
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part2_noinsert.sql:6: ERROR:  role "ojt_student" already exists
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part2_noinsert.sql:7: ERROR:  role "ojt_academic_supervisor" already exists
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part2_noinsert.sql:8: ERROR:  role "ojt_company_supervisor" already exists
+psql:C:/Users/Marcos/dba/ojt2/_work/sql/part2_noinsert.sql:9: ERROR:  role "ojt_coordinator" already exists
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+=== result
+--- [postgres@ojt_management] select count(*) as tables from pg_tables where schemaname='public'
+ tables 
+--------
+     12
+(1 row)
+
+
+--- [postgres@ojt_management] select tablename from pg_tables where schemaname='public' order by 1
+      tablename       
+----------------------
+ academic_supervisors
+ attendance
+ audit_log
+ companies
+ company_supervisors
+ evaluations
+ ojt_applications
+ ojt_placements
+ requirements
+ student_requirements
+ students
+ users
+(12 rows)
+
+
+--- [postgres@ojt_management] select contype, count(*) from pg_constraint where connamespace='public'::regnamespace group by 1 order by 1
+ contype | count 
+---------+-------
+ c       |    10
+ f       |    15
+ n       |    80
+ p       |    12
+ u       |    12
+(5 rows)
+
+
+--- [postgres@ojt_management] select count(*) as indexes from pg_indexes where schemaname='public'
+ indexes 
+---------
+      24
+(1 row)
+
+
+--- [postgres@ojt_management] select rolname, rolcanlogin, rolsuper, rolcreatedb, rolcreaterole, (rolpassword is null) as no_password from pg_authid where rolname like 'ojt_%' order by 1
+         rolname         | rolcanlogin | rolsuper | rolcreatedb | rolcreaterole | no_password 
+-------------------------+-------------+----------+-------------+---------------+-------------
+ ojt_academic_supervisor | t           | f        | f           | f             | t
+ ojt_admin               | t           | f        | f           | f             | t
+ ojt_company_supervisor  | t           | f        | f           | f             | t
+ ojt_coordinator         | t           | f        | f           | f             | t
+ ojt_student             | t           | f        | f           | f             | t
+(5 rows)
+
+
+--- [postgres@ojt_management] select datname, datacl from pg_database where datname='ojt_management'
+    datname     |                                                                                      datacl                                                                                      
+----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ ojt_management | {=Tc/postgres,postgres=CTc/postgres,ojt_admin=c/postgres,ojt_student=c/postgres,ojt_academic_supervisor=c/postgres,ojt_company_supervisor=c/postgres,ojt_coordinator=c/postgres}
+(1 row)
+
+
+--- [postgres@ojt_management] select count(*) as users_before_app from users
+ users_before_app 
+------------------
+                0
+(1 row)
+
+

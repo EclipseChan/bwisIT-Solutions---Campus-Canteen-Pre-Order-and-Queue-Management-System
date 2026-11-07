@@ -1,0 +1,39 @@
+target table: student_requirements
+== BEFORE
+--- [postgres@ojt_management_restore] select count(*) as rows, md5(string_agg(t::text, '' order by t::text)) as table_checksum from public.student_requirements t
+ rows |          table_checksum          
+------+----------------------------------
+    1 | feef9b675c39fdfabe0682cb3ed47426
+(1 row)
+
+
+== INCIDENT: delete one row
+--- [postgres@ojt_management_restore] delete from public.student_requirements where ctid = (select min(ctid) from public.student_requirements)
+DELETE 1
+
+== AFTER LOSS
+--- [postgres@ojt_management_restore] select count(*) as rows, md5(string_agg(t::text, '' order by t::text)) as table_checksum from public.student_requirements t
+ rows | table_checksum 
+------+----------------
+    0 | 
+(1 row)
+
+
+== RECOVERY: restore the same dump into ojt_management_recovery
+pg_restore exit code: 0
+== RECOVERED
+--- [postgres@ojt_management_recovery] select count(*) as rows, md5(string_agg(t::text, '' order by t::text)) as table_checksum from public.student_requirements t
+ rows |          table_checksum          
+------+----------------------------------
+    1 | feef9b675c39fdfabe0682cb3ed47426
+(1 row)
+
+
+== ORIGINAL DATABASE UNTOUCHED
+--- [postgres@ojt_management] select count(*) as rows, md5(string_agg(t::text, '' order by t::text)) as table_checksum from public.student_requirements t
+ rows |          table_checksum          
+------+----------------------------------
+    1 | feef9b675c39fdfabe0682cb3ed47426
+(1 row)
+
+

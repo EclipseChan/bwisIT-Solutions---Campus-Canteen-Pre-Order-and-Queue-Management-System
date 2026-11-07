@@ -1,22 +1,15 @@
--- HIGH IMPACT: run only after reviewing every database on this PostgreSQL
--- cluster. Removing PUBLIC CONNECT changes access for all databases; grant
--- CONNECT back to other legitimate users/applications before deploying.
+-- Restricts CONNECT on the canteen database only. Other databases on the
+-- cluster are not touched (G2-INC5), so existing users, the postgres
+-- maintenance database and other applications keep working.
 -- Run as a PostgreSQL superuser, connected to postgres, and supply:
 --   psql ... -v target_db=canteen_db -f 07-security-restrictions.sql
+-- Before running, confirm the canteen roles are the only accounts that need
+-- to connect to :target_db. Rollback: GRANT CONNECT ON DATABASE <db> TO PUBLIC;
 
-DO $$
-DECLARE
-    db_name name;
-BEGIN
-    FOR db_name IN SELECT datname FROM pg_database WHERE datallowconn LOOP
-        EXECUTE format('REVOKE CONNECT ON DATABASE %I FROM PUBLIC', db_name);
-        EXECUTE format(
-            'REVOKE CONNECT ON DATABASE %I FROM canteen_app, canteen_readonly, canteen_app_grp, canteen_readonly_grp',
-            db_name);
-    END LOOP;
-END
-$$;
-
+SELECT format('REVOKE CONNECT ON DATABASE %I FROM PUBLIC', :'target_db') \gexec
+SELECT format(
+    'REVOKE CONNECT ON DATABASE %I FROM canteen_app, canteen_readonly, canteen_app_grp, canteen_readonly_grp',
+    :'target_db') \gexec
 SELECT format(
     'GRANT CONNECT ON DATABASE %I TO canteen_admin, canteen_app, canteen_readonly',
     :'target_db') \gexec

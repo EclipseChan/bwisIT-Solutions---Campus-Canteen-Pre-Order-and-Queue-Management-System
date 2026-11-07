@@ -1,0 +1,33 @@
+== Q1 top items (30d, all vendors)
+   Buffers: shared hit=8800 read=17714
+         Buffers: shared hit=8800 read=17714
+               Buffers: shared hit=8794 read=17714
+                     Buffers: shared hit=8794 read=17714
+                           Buffers: shared hit=8794 read=17714
+                                 Buffers: shared hit=8780 read=17714
+                                       Buffers: shared hit=8780 read=17714
+                                             Buffers: shared hit=8768 read=17714
+                                             ->  Parallel Seq Scan on order_item oi (actual time=0.030..89.445 rows=800001 loops=3)
+                                                   Buffers: shared hit=3173 read=12114
+                                                   Buffers: shared hit=5595 read=5600
+                                                   ->  Parallel Seq Scan on customer_order o (actual time=8.112..75.314 rows=46023 loops=3)
+                                                         Buffers: shared hit=5595 read=5600
+                                             Buffers: shared hit=12
+                                             ->  Seq Scan on menu_item m (actual time=0.019..0.071 rows=610 loops=3)
+                                                   Buffers: shared hit=12
+   Buffers: shared hit=193 read=15
+ Planning Time: 0.932 ms
+ Execution Time: 583.296 ms
+== Q2 daily
+                     ->  Parallel Seq Scan on order_item oi (actual time=0.026..102.922 rows=800001 loops=3)
+                           ->  Parallel Seq Scan on customer_order o (actual time=6.269..39.620 rows=15285 loops=3)
+ Planning Time: 0.380 ms
+ Execution Time: 503.390 ms
+== Q3 vendor queue
+         ->  Parallel Seq Scan on customer_order (actual time=2.408..33.476 rows=3334 loops=3)
+ Planning Time: 0.235 ms
+ Execution Time: 47.952 ms
+== Q4 student history
+         ->  Parallel Seq Scan on customer_order (actual time=18.155..23.938 rows=10 loops=3)
+ Planning Time: 0.129 ms
+ Execution Time: 31.449 ms

@@ -36,9 +36,13 @@ public class MenuService {
     public MenuItemResponse create(Integer vendorId, MenuItemRequest req) {
         Vendor vendor = vendors.findById(vendorId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Vendor not found"));
+        String name = req.itemName().trim();
+        if (items.existsByVendorIdAndItemName(vendorId, name)) {
+            throw new ApiException(HttpStatus.CONFLICT, "This vendor already has a menu item named '" + name + "'");
+        }
         MenuItem item = new MenuItem();
         item.setVendor(vendor);
-        item.setItemName(req.itemName().trim());
+        item.setItemName(name);
         item.setPrice(req.price());
         item.setAvailable(req.available() == null || req.available());
         return MenuItemResponse.from(items.save(item));
@@ -47,7 +51,11 @@ public class MenuService {
     @Transactional
     public MenuItemResponse update(Integer vendorId, Integer itemId, MenuItemRequest req) {
         MenuItem item = owned(vendorId, itemId);
-        item.setItemName(req.itemName().trim());
+        String name = req.itemName().trim();
+        if (items.existsByVendorIdAndItemNameAndIdNot(vendorId, name, itemId)) {
+            throw new ApiException(HttpStatus.CONFLICT, "This vendor already has a menu item named '" + name + "'");
+        }
+        item.setItemName(name);
         item.setPrice(req.price());
         if (req.available() != null) {
             item.setAvailable(req.available());

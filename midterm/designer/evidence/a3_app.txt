@@ -1,0 +1,81 @@
+run at 11/07/2026 21:25:20
+--- shipped db.properties (password hidden)
+url=jdbc:postgresql://localhost:5432/ojt_management
+user=postgres
+password=<present in the file>
+--- stale build output shipped in the zip: target\classes exists = True
+--- mvn -q compile (README section 5), working folder ojt-console
+mvn compile exit code: 0
+--- launch 1: db.properties exactly as shipped
+launcher still running after 25 s
+--- stdout
+--- stderr
+--- [postgres@ojt_management] select count(*) as users_after_launch_1 from users
+ users_after_launch_1 
+----------------------
+                    5
+(1 row)
+
+
+--- README section 4: set url, user and password in db.properties for database ojt_management
+--- launch 2: mvn -q compile exec:java
+demo accounts created: True ; launcher exited: False
+--- stdout
+--- stderr
+--- [postgres@ojt_management] select count(*) as users from users
+ users 
+-------
+     5
+(1 row)
+
+
+--- [postgres@ojt_management] select username, role, is_active, left(password_hash, 4) as hash_prefix, length(password_hash) as hash_len from users order by user_id
+         username         |        role         | is_active | hash_prefix | hash_len 
+--------------------------+---------------------+-----------+-------------+----------
+ demo_admin               | ADMIN               | t         | VCmf        |       69
+ demo_student             | STUDENT             | t         | SfPz        |       69
+ demo_academic_supervisor | ACADEMIC_SUPERVISOR | t         | VE00        |       69
+ demo_company_supervisor  | COMPANY_SUPERVISOR  | t         | 7rzE        |       69
+ demo_ojt_coordinator     | OJT_COORDINATOR     | t         | KlLq        |       69
+(5 rows)
+
+
+--- [postgres@ojt_management] select count(*) as students from students
+ students 
+----------
+        1
+(1 row)
+
+
+--- [postgres@ojt_management] select count(*) as academic_supervisors from academic_supervisors
+ academic_supervisors 
+----------------------
+                    1
+(1 row)
+
+
+--- [postgres@ojt_management] select count(*) as company_supervisors from company_supervisors
+ company_supervisors 
+---------------------
+                   1
+(1 row)
+
+
+--- [postgres@ojt_management] select count(*) as companies from companies
+ companies 
+-----------
+         1
+(1 row)
+
+
+--- [postgres@ojt_management] select title, is_mandatory from requirements order by 1
+        title        | is_mandatory 
+---------------------+--------------
+ Medical certificate | t
+ Parent consent      | t
+ Resume              | t
+(3 rows)
+
+
+--- a second start of the app (idempotent seed?) is checked by running the seed condition: users with demo_admin = 1
+app left running with the window open (pid 8348). Log in with demo_admin / password123 for screenshots.

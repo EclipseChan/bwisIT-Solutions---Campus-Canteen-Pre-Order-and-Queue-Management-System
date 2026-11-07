@@ -79,7 +79,7 @@ mvn -v
 
 Expected result: both version checks report 21 for Java. If they do not, correct `JAVA_HOME`/PATH in that terminal. If Maven is not installed and winget cannot find it, download the Maven binary archive from maven.apache.org, extract it, and add its `bin` folder to `$env:Path` the same way. Expected result: `mvn -v` reports Maven 3.9 or newer and Java 21; if not, fix PATH/JDK selection before starting the API.
 
-Before running `db-access-control/07-security-restrictions.sql`, review every database on the PostgreSQL cluster. It revokes `PUBLIC CONNECT` cluster-wide and can affect other applications; see [docs/database-roles.md](docs/database-roles.md). Expected result: an authorized reviewer confirms the impact is acceptable before the script is applied. If the impact is unknown, do not run it.
+Before running `db-access-control/07-security-restrictions.sql`, confirm only canteen accounts need the database. It revokes `PUBLIC CONNECT` on the target database only (`-v target_db=canteen_db`); other databases are not changed. See [docs/database-roles.md](docs/database-roles.md). Rollback: `GRANT CONNECT ON DATABASE canteen_db TO PUBLIC;`
 
 ## Run the Application
 
@@ -352,7 +352,7 @@ Expected result: roles and their memberships are created without SQL errors. If 
 
 Expected result: the setup script asks for the PostgreSQL superuser password, creates the database owned by `canteen_admin`, runs migrations and sample data as that account, then applies access-control scripts 03–06. It does not run the app as the owner. If `psql` is not on PATH on Windows, add `-Psql "C:\Program Files\PostgreSQL\18\bin\psql.exe"` (use your own install path; keep the quotes if it contains spaces). If setup fails, fix the reported cause before continuing.
 
-Review every database on the PostgreSQL cluster before running `db-access-control/07-security-restrictions.sql`. It revokes `PUBLIC CONNECT` cluster-wide and can affect other applications; see [docs/database-roles.md](docs/database-roles.md). Expected result: an authorized reviewer confirms this cluster-wide change is appropriate. If the impact is not known, do not run the script.
+Run `db-access-control/07-security-restrictions.sql` with `-v target_db=canteen_db`. It revokes `PUBLIC CONNECT` on that database only and does not change other databases; see [docs/database-roles.md](docs/database-roles.md). Rollback: `GRANT CONNECT ON DATABASE canteen_db TO PUBLIC;`
 
 Check the tables:
 
@@ -519,7 +519,7 @@ These are the original application problems/fixes. The expanded [Troubleshooting
 - Login tokens last 2 hours.
 - Browser requests are accepted only from `http://localhost:5173` and `http://localhost:3000`.
 - The API listens on all network interfaces by default; keep it on a local or trusted network while developing.
-- Review every database on the PostgreSQL cluster before running `db-access-control/07-security-restrictions.sql`; it revokes `PUBLIC CONNECT` cluster-wide and can affect other applications.
+- Review every database on the PostgreSQL cluster before running `db-access-control/07-security-restrictions.sql`; it revokes `PUBLIC CONNECT` on the target database only.
 - Keep passwords, tokens, connection strings, `.env` contents, and data-bearing backup files out of the repository, tracker, screenshots, and submission archive.
 
 ## For groups testing this project

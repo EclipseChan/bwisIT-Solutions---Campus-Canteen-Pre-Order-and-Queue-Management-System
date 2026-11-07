@@ -1,0 +1,22 @@
+== Q1 top items (30d, all vendors)
+                                             ->  Parallel Seq Scan on order_item oi (actual time=0.030..75.656 rows=800001 loops=3)
+                                                         ->  Bitmap Index Scan on idx_customer_order_status_date (actual time=19.291..19.291 rows=138070 loops=1)
+                                                               Index Cond: ((order_date >= (now() - '30 days'::interval)) AND (order_date < now()))
+                                             ->  Seq Scan on menu_item m (actual time=0.013..0.074 rows=610 loops=3)
+ Planning Time: 1.355 ms
+ Execution Time: 510.935 ms
+== Q2 daily
+                     ->  Parallel Seq Scan on order_item oi (actual time=0.052..98.189 rows=800001 loops=3)
+                                 ->  Bitmap Index Scan on idx_customer_order_vendor_date (actual time=7.427..7.427 rows=49817 loops=1)
+                                       Index Cond: ((vendor_id = 1) AND (order_date >= (now() - '30 days'::interval)) AND (order_date < now()))
+ Planning Time: 0.455 ms
+ Execution Time: 460.756 ms
+== Q3 vendor queue
+         ->  Parallel Seq Scan on customer_order (actual time=4.278..32.134 rows=3334 loops=3)
+ Planning Time: 0.179 ms
+ Execution Time: 45.274 ms
+== Q4 student history
+ Index Scan using idx_customer_order_student_date on customer_order (actual time=0.028..0.034 rows=30 loops=1)
+   Index Cond: (student_id = 500)
+ Planning Time: 0.145 ms
+ Execution Time: 0.049 ms
