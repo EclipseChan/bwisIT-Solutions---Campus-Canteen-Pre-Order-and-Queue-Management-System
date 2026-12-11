@@ -1,5 +1,14 @@
 # PostgreSQL access control
 
+> **Run order.** Scripts 03 onwards grant rights on tables, so the tables must exist first.
+> `database/setup.ps1` does this for you. Without PowerShell or Java, run the plain SQL with psql
+> in this order: `01-create-roles.sql` and `02-role-memberships.sql` (as postgres),
+> `database/init/001_create_role_and_database.sql` (as postgres, with
+> `-v dbname=canteen_db -v dbuser=canteen_admin`; it uses `\gexec`, so psql only), every file in
+> `database/migrations/` in numeric order and then `database/seed/001_sample_data.sql`
+> (as `canteen_admin` on `canteen_db`), then scripts 03 to 06 (as postgres on `canteen_db`).
+> Running 04 before the migrations fails with `relation "public.student" does not exist`.
+
 ## Security architecture
 
 The application database defaults to `canteen_db`; the application schema is

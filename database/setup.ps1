@@ -12,8 +12,10 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 if (-not (Test-Path .env)) { throw "Missing .env. Run: Copy-Item .env.example .env and edit it." }
-if (-not (Get-Command $Psql -ErrorAction SilentlyContinue)) {
-    throw "psql not found. Add the PostgreSQL bin folder to PATH or pass -Psql with the full path."
+# -Psql may be a command on PATH or the full path to psql.exe (quotes needed if it has spaces).
+if ((Test-Path -LiteralPath $Psql -PathType Container)) { $Psql = Join-Path $Psql "psql.exe" }
+if (-not ((Test-Path -LiteralPath $Psql -PathType Leaf) -or (Get-Command $Psql -ErrorAction SilentlyContinue))) {
+    throw "psql not found at '$Psql'. Add the PostgreSQL bin folder to PATH or pass -Psql with the full path to psql.exe."
 }
 
 # Read KEY=VALUE lines as plain text.
