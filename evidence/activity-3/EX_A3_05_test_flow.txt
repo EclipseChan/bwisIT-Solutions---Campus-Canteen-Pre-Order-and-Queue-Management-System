@@ -1,0 +1,194 @@
+EX_A3_05 test-flow.ps1 (end-to-end smoke test against the running API on localhost:8080)
+run at 2026-12-11 17:53:06 +0800
+Bearer tokens in the output are redacted.
+
+Registered vendor id 5 and student id 10
+
+=== Public menu ===
+[
+    {
+        "id":  12,
+        "itemName":  "Tapsilog",
+        "price":  85.00,
+        "available":  true
+    },
+    {
+        "id":  13,
+        "itemName":  "Siomai",
+        "price":  45.50,
+        "available":  true
+    }
+]
+
+=== Order 1 (queue number, total, people ahead) ===
+{
+    "orderId":  10,
+    "vendorId":  5,
+    "vendorName":  "Stall 175306",
+    "studentName":  "Student 175306",
+    "orderDate":  "2026-12-11T17:53:07.1397006",
+    "pickupTime":  "23:59:00",
+    "status":  "pending",
+    "queueNumber":  3,
+    "queueDate":  "2026-12-11",
+    "peopleAhead":  0,
+    "items":  [
+                  {
+                      "itemId":  12,
+                      "itemName":  "Tapsilog",
+                      "quantity":  2,
+                      "priceAtOrder":  85.00,
+                      "subtotal":  170.00
+                  },
+                  {
+                      "itemId":  13,
+                      "itemName":  "Siomai",
+                      "quantity":  1,
+                      "priceAtOrder":  45.50,
+                      "subtotal":  45.50
+                  }
+              ],
+    "total":  215.50
+}
+Order 2 got queue number 4, people ahead: 1
+
+=== Vendor's incoming orders ===
+[
+    {
+        "orderId":  10,
+        "vendorId":  5,
+        "vendorName":  "Stall 175306",
+        "studentName":  "Student 175306",
+        "orderDate":  "2026-12-11T17:53:07.139701",
+        "pickupTime":  "23:59:00",
+        "status":  "pending",
+        "queueNumber":  3,
+        "queueDate":  "2026-12-11",
+        "peopleAhead":  0,
+        "items":  [
+                      {
+                          "itemId":  12,
+                          "itemName":  "Tapsilog",
+                          "quantity":  2,
+                          "priceAtOrder":  85.00,
+                          "subtotal":  170.00
+                      },
+                      {
+                          "itemId":  13,
+                          "itemName":  "Siomai",
+                          "quantity":  1,
+                          "priceAtOrder":  45.50,
+                          "subtotal":  45.50
+                      }
+                  ],
+        "total":  215.50
+    },
+    {
+        "orderId":  11,
+        "vendorId":  5,
+        "vendorName":  "Stall 175306",
+        "studentName":  "Student 175306",
+        "orderDate":  "2026-12-11T17:53:07.208189",
+        "pickupTime":  "23:59:00",
+        "status":  "pending",
+        "queueNumber":  4,
+        "queueDate":  "2026-12-11",
+        "peopleAhead":  1,
+        "items":  [
+                      {
+                          "itemId":  13,
+                          "itemName":  "Siomai",
+                          "quantity":  3,
+                          "priceAtOrder":  45.50,
+                          "subtotal":  136.50
+                      }
+                  ],
+        "total":  136.50
+    }
+]
+
+Order 1 final status: completed
+Order 2 after student cancel: cancelled
+Going backwards was correctly rejected (409)
+
+=== Student's notifications ===
+[
+    {
+        "id":  17,
+        "orderId":  11,
+        "message":  "Order #11 was cancelled.",
+        "sentAt":  "2026-12-11T17:53:07.327933",
+        "read":  false
+    },
+    {
+        "id":  16,
+        "orderId":  10,
+        "message":  "Order #10 is completed. Thank you!",
+        "sentAt":  "2026-12-11T17:53:07.31221",
+        "read":  false
+    },
+    {
+        "id":  15,
+        "orderId":  10,
+        "message":  "Order #10 is ready for pickup! Queue number 3.",
+        "sentAt":  "2026-12-11T17:53:07.298624",
+        "read":  false
+    },
+    {
+        "id":  14,
+        "orderId":  10,
+        "message":  "Order #10 is now being prepared.",
+        "sentAt":  "2026-12-11T17:53:07.282144",
+        "read":  false
+    },
+    {
+        "id":  13,
+        "orderId":  11,
+        "message":  "Order #11 placed. Your queue number is 4.",
+        "sentAt":  "2026-12-11T17:53:07.213216",
+        "read":  false
+    },
+    {
+        "id":  12,
+        "orderId":  10,
+        "message":  "Order #10 placed. Your queue number is 3.",
+        "sentAt":  "2026-12-11T17:53:07.187269",
+        "read":  false
+    }
+]
+
+=== Vendor sales report ===
+{
+    "from":  "2026-11-12",
+    "to":  "2026-12-11",
+    "totalOrders":  2,
+    "completedOrders":  1,
+    "cancelledOrders":  1,
+    "revenue":  215.50,
+    "averageOrderValue":  215.50,
+    "topItems":  [
+                     {
+                         "itemName":  "Tapsilog",
+                         "quantitySold":  2,
+                         "revenue":  170.00
+                     },
+                     {
+                         "itemName":  "Siomai",
+                         "quantitySold":  1,
+                         "revenue":  45.50
+                     }
+                 ],
+    "daily":  [
+                  {
+                      "date":  "2026-12-11",
+                      "orders":  1,
+                      "revenue":  215.50
+                  }
+              ],
+    "byVendor":  [
+
+                 ]
+}
+
+All steps ran.
+[powershell exit code: 0]

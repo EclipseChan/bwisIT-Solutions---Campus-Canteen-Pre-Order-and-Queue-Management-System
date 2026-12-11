@@ -1,0 +1,168 @@
+EX_A3_02 Setup: migrations and seed (same files and order as database/setup.ps1)
+run at 2026-12-11 17:51:47 +0800
+Account: canteen_admin on canteen_db (as setup.ps1 does for these steps).
+NOT run in this capture: setup.ps1 steps that need the postgres superuser password
+(init/001_create_role_and_database.sql and db-access-control 03-06). The database already
+existed; their effect is checked in EX_A3_03.
+
+=== database/migrations/001_create_tables.sql
+psql:database/migrations/001_create_tables.sql:10: NOTICE:  relation "student" already exists, skipping
+CREATE TABLE
+psql:database/migrations/001_create_tables.sql:17: NOTICE:  relation "vendor" already exists, skipping
+CREATE TABLE
+psql:database/migrations/001_create_tables.sql:25: NOTICE:  relation "menu_item" already exists, skipping
+CREATE TABLE
+psql:database/migrations/001_create_tables.sql:36: NOTICE:  relation "customer_order" already exists, skipping
+CREATE TABLE
+psql:database/migrations/001_create_tables.sql:44: NOTICE:  relation "order_item" already exists, skipping
+CREATE TABLE
+psql:database/migrations/001_create_tables.sql:54: NOTICE:  relation "queue_entry" already exists, skipping
+CREATE TABLE
+psql:database/migrations/001_create_tables.sql:62: NOTICE:  relation "notification" already exists, skipping
+CREATE TABLE
+[psql exit code: 0]
+
+=== database/migrations/002_auth_columns.sql
+psql:database/migrations/002_auth_columns.sql:5: NOTICE:  column "email" of relation "vendor" already exists, skipping
+ALTER TABLE
+psql:database/migrations/002_auth_columns.sql:6: NOTICE:  column "password_hash" of relation "vendor" already exists, skipping
+ALTER TABLE
+psql:database/migrations/002_auth_columns.sql:8: NOTICE:  column "role" of relation "student" already exists, skipping
+ALTER TABLE
+[psql exit code: 0]
+
+=== database/migrations/003_menu_item_unique_name.sql
+UPDATE 0
+DELETE 0
+DO
+[psql exit code: 0]
+
+=== database/migrations/004_performance_indexes.sql
+psql:database/migrations/004_performance_indexes.sql:3: NOTICE:  relation "idx_customer_order_vendor_date" already exists, skipping
+CREATE INDEX
+psql:database/migrations/004_performance_indexes.sql:4: NOTICE:  relation "idx_customer_order_student_date" already exists, skipping
+CREATE INDEX
+psql:database/migrations/004_performance_indexes.sql:5: NOTICE:  relation "idx_customer_order_completed" already exists, skipping
+CREATE INDEX
+psql:database/migrations/004_performance_indexes.sql:6: NOTICE:  relation "idx_order_item_order" already exists, skipping
+CREATE INDEX
+psql:database/migrations/004_performance_indexes.sql:7: NOTICE:  relation "idx_order_item_item" already exists, skipping
+CREATE INDEX
+psql:database/migrations/004_performance_indexes.sql:8: NOTICE:  relation "idx_menu_item_vendor" already exists, skipping
+CREATE INDEX
+psql:database/migrations/004_performance_indexes.sql:9: NOTICE:  relation "idx_notification_order" already exists, skipping
+CREATE INDEX
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+[psql exit code: 0]
+
+=== database/seed/001_sample_data.sql
+INSERT 0 0
+INSERT 0 0
+INSERT 0 0
+DO
+[psql exit code: 0]
+
+=== row counts after setup
+       t        | count 
+----------------+-------
+ student        |     3
+ vendor         |     4
+ menu_item      |    11
+ customer_order |     7
+ order_item     |     7
+ queue_entry    |     7
+ notification   |    11
+(7 rows)
+
+[psql exit code: 0]
+=== constraints and indexes
+   table_name   |                 conname                 | contype 
+----------------+-----------------------------------------+---------
+ student        | student_created_at_not_null             | n
+ student        | student_email_key                       | u
+ student        | student_email_not_null                  | n
+ student        | student_full_name_not_null              | n
+ student        | student_password_hash_not_null          | n
+ student        | student_pkey                            | p
+ student        | student_role_check                      | c
+ student        | student_role_not_null                   | n
+ student        | student_student_id_not_null             | n
+ vendor         | vendor_email_key                        | u
+ vendor         | vendor_is_active_not_null               | n
+ vendor         | vendor_pkey                             | p
+ vendor         | vendor_vendor_id_not_null               | n
+ vendor         | vendor_vendor_name_not_null             | n
+ menu_item      | menu_item_is_available_not_null         | n
+ menu_item      | menu_item_item_id_not_null              | n
+ menu_item      | menu_item_item_name_not_null            | n
+ menu_item      | menu_item_pkey                          | p
+ menu_item      | menu_item_price_check                   | c
+ menu_item      | menu_item_price_not_null                | n
+ menu_item      | menu_item_vendor_id_fkey                | f
+ menu_item      | menu_item_vendor_id_not_null            | n
+ menu_item      | uq_menu_item_vendor_name                | u
+ customer_order | customer_order_order_date_not_null      | n
+ customer_order | customer_order_order_id_not_null        | n
+ customer_order | customer_order_pickup_time_not_null     | n
+ customer_order | customer_order_pkey                     | p
+ customer_order | customer_order_status_check             | c
+ customer_order | customer_order_status_not_null          | n
+ customer_order | customer_order_student_id_fkey          | f
+ customer_order | customer_order_student_id_not_null      | n
+ customer_order | customer_order_vendor_id_fkey           | f
+ customer_order | customer_order_vendor_id_not_null       | n
+ order_item     | order_item_item_id_fkey                 | f
+ order_item     | order_item_item_id_not_null             | n
+ order_item     | order_item_order_id_fkey                | f
+ order_item     | order_item_order_id_not_null            | n
+ order_item     | order_item_order_item_id_not_null       | n
+ order_item     | order_item_pkey                         | p
+ order_item     | order_item_price_at_order_not_null      | n
+ order_item     | order_item_quantity_check               | c
+ order_item     | order_item_quantity_not_null            | n
+ queue_entry    | queue_entry_order_id_fkey               | f
+ queue_entry    | queue_entry_order_id_key                | u
+ queue_entry    | queue_entry_order_id_not_null           | n
+ queue_entry    | queue_entry_pkey                        | p
+ queue_entry    | queue_entry_queue_date_not_null         | n
+ queue_entry    | queue_entry_queue_id_not_null           | n
+ queue_entry    | queue_entry_queue_number_not_null       | n
+ queue_entry    | queue_entry_queue_number_queue_date_key | u
+ queue_entry    | queue_entry_status_check                | c
+ queue_entry    | queue_entry_status_not_null             | n
+ notification   | notification_is_read_not_null           | n
+ notification   | notification_message_not_null           | n
+ notification   | notification_notification_id_not_null   | n
+ notification   | notification_order_id_fkey              | f
+ notification   | notification_order_id_not_null          | n
+ notification   | notification_pkey                       | p
+ notification   | notification_sent_at_not_null           | n
+(59 rows)
+
+   tablename    |                indexname                
+----------------+-----------------------------------------
+ customer_order | customer_order_pkey
+ customer_order | idx_customer_order_completed
+ customer_order | idx_customer_order_student_date
+ customer_order | idx_customer_order_vendor_date
+ menu_item      | idx_menu_item_vendor
+ menu_item      | menu_item_pkey
+ menu_item      | uq_menu_item_vendor_name
+ notification   | idx_notification_order
+ notification   | notification_pkey
+ order_item     | idx_order_item_item
+ order_item     | idx_order_item_order
+ order_item     | order_item_pkey
+ queue_entry    | queue_entry_order_id_key
+ queue_entry    | queue_entry_pkey
+ queue_entry    | queue_entry_queue_number_queue_date_key
+ student        | student_email_key
+ student        | student_pkey
+ vendor         | vendor_email_key
+ vendor         | vendor_pkey
+(19 rows)
+
+[psql exit code: 0]

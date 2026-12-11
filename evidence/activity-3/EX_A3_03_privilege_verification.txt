@@ -1,0 +1,249 @@
+EX_A3_03 db-access-control/08-privilege-verification.sql
+run at 2026-12-11 17:51:48 +0800
+Account: canteen_admin on canteen_db (allowed by the script header).
+
+                                           List of roles
+        Role name        |                         Attributes                         | Description 
+-------------------------+------------------------------------------------------------+-------------
+ app_admin_grp           | Cannot login                                               | 
+ app_backup_grp          | Cannot login                                               | 
+ app_readonly_grp        | Cannot login                                               | 
+ app_runtime_grp         | Cannot login                                               | 
+ boardtrack_admin_grp    | Cannot login                                               | 
+ boardtrack_app          |                                                            | 
+ brewpos_app             | No inheritance                                             | 
+ campussafe_app          |                                                            | 
+ campussafe_backup       |                                                            | 
+ campussafe_report       |                                                            | 
+ canteen_admin           | Create role                                                | 
+ canteen_app             |                                                            | 
+ canteen_app_grp         | Cannot login                                               | 
+ canteen_readonly        |                                                            | 
+ canteen_readonly_grp    | Cannot login                                               | 
+ habalgo_app_user        |                                                            | 
+ habalgo_readonly_user   |                                                            | 
+ lostandfound_app        |                                                            | 
+ lostandfound_public     |                                                            | 
+ ojt_academic_supervisor |                                                            | 
+ ojt_admin               |                                                            | 
+ ojt_company_supervisor  |                                                            | 
+ ojt_coordinator         |                                                            | 
+ ojt_student             |                                                            | 
+ parkit_app              |                                                            | 
+ parkit_runtime_grp      | Cannot login                                               | 
+ postgres                | Superuser, Create role, Create DB, Replication, Bypass RLS | 
+ rors_admin_grp          | Cannot login                                               | 
+ rors_app                | 20 connections                                             | 
+ rors_backup             | 2 connections                                              | 
+ rors_backup_grp         | Cannot login                                               | 
+ rors_dba                | 3 connections                                              | 
+ rors_maint              | 3 connections                                              | 
+ rors_maint_grp          | Cannot login                                               | 
+ rors_readonly_grp       | Cannot login                                               | 
+ rors_report             | 5 connections                                              | 
+ rors_runtime_grp        | Cannot login                                               | 
+
+                                                                                                                       List of databases
+            Name             |     Owner     | Encoding | Locale Provider |         Collate          |          Ctype           | Locale | ICU Rules |         Access privileges          |   Size    | Tablespace |                Description                 
+-----------------------------+---------------+----------+-----------------+--------------------------+--------------------------+--------+-----------+------------------------------------+-----------+------------+--------------------------------------------
+ boardtrack_db               | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 9057 kB   | pg_default | 
+ canteen                     | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 9470 kB   | pg_default | 
+ canteen_db                  | canteen_admin | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | canteen_admin=CTc/canteen_admin   +| 8710 kB   | pg_default | 
+                             |               |          |                 |                          |                          |        |           | canteen_app=c/canteen_admin       +|           |            | 
+                             |               |          |                 |                          |                          |        |           | canteen_readonly=c/canteen_admin   |           |            | 
+ grp00_habalgodb             | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =Tc/postgres                      +| 8673 kB   | pg_default | 
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres             +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_runtime_grp=c/postgres        +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_readonly_grp=c/postgres        |           |            | 
+ grp00_habalgodb_alt         | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8329 kB   | pg_default | 
+ grp00_habalgodb_recovery    | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8473 kB   | pg_default | 
+ grp00_habalgodb_restore     | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8473 kB   | pg_default | 
+ grp07_campussafedb          | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | postgres=CTc/postgres             +| No Access | pg_default | 
+                             |               |          |                 |                          |                          |        |           | app_runtime_grp=c/postgres        +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_readonly_grp=c/postgres       +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_backup_grp=c/postgres          |           |            | 
+ grp07_campussafedb_recovery | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8809 kB   | pg_default | 
+ grp07_campussafedb_restore  | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8817 kB   | pg_default | 
+ grp_brewposdb               | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =Tc/postgres                      +| 8409 kB   | pg_default | 
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres             +|           |            | 
+                             |               |          |                 |                          |                          |        |           | brewpos_app=c/postgres            +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_runtime_grp=c/postgres        +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_readonly_grp=c/postgres       +|           |            | 
+                             |               |          |                 |                          |                          |        |           | app_admin_grp=c/postgres           |           |            | 
+ grp_brewposdb_recovery      | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8249 kB   | pg_default | 
+ grp_brewposdb_restore       | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8281 kB   | pg_default | 
+ grp_parkitdb                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =Tc/postgres                      +| 8449 kB   | pg_default | 
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres             +|           |            | 
+                             |               |          |                 |                          |                          |        |           | parkit_runtime_grp=c/postgres      |           |            | 
+ grp_parkitdb_recovery       | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8257 kB   | pg_default | 
+ grp_parkitdb_restore        | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8257 kB   | pg_default | 
+ lab10                       | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 103 MB    | pg_default | 
+ lesson11                    | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 81 MB     | pg_default | 
+ ojt_management              | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =Tc/postgres                      +| 8913 kB   | pg_default | 
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres             +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_admin=c/postgres              +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_student=c/postgres            +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_academic_supervisor=c/postgres+|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_company_supervisor=c/postgres +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_coordinator=c/postgres         |           |            | 
+ ojt_management_recovery     | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8761 kB   | pg_default | 
+ ojt_management_restore      | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =Tc/postgres                      +| 8761 kB   | pg_default | 
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres             +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_admin=c/postgres              +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_student=c/postgres            +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_academic_supervisor=c/postgres+|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_company_supervisor=c/postgres +|           |            | 
+                             |               |          |                 |                          |                          |        |           | ojt_coordinator=c/postgres         |           |            | 
+ ojt_mid_base                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ ojt_mid_flaws               | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ ojt_mid_inc1                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ ojt_mid_inc2                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ ojt_mid_inc3                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ ojt_mid_inc4                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ ojt_mid_inc5                | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           |                                    | 8849 kB   | pg_default | 
+ postgres                    | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =T/postgres                       +| No Access | pg_default | default administrative connection database
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres              |           |            | 
+ template0                   | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | =c/postgres                       +| 7857 kB   | pg_default | unmodifiable empty database
+                             |               |          |                 |                          |                          |        |           | postgres=CTc/postgres              |           |            | 
+ template1                   | postgres      | UTF8     | libc            | English_Philippines.1252 | English_Philippines.1252 |        |           | postgres=CTc/postgres              | No Access | pg_default | default template for new databases
+(31 rows)
+
+                                        List of schemas
+  Name  |       Owner       |            Access privileges             |      Description       
+--------+-------------------+------------------------------------------+------------------------
+ public | pg_database_owner | pg_database_owner=UC/pg_database_owner  +| standard public schema
+        |                   | canteen_app_grp=U/pg_database_owner     +| 
+        |                   | canteen_readonly_grp=U/pg_database_owner | 
+(1 row)
+
+                                                                Access privileges
+ Schema |               Name               |   Type   |          Access privileges           |           Column privileges            | Policies 
+--------+----------------------------------+----------+--------------------------------------+----------------------------------------+----------
+ public | customer_order                   | table    | canteen_admin=arwdDxtm/canteen_admin+| order_id:                             +| 
+        |                                  |          | canteen_app_grp=arw/canteen_admin    |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | vendor_id:                            +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | order_date:                           +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | status:                               +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin | 
+ public | customer_order_order_id_seq      | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+ public | menu_item                        | table    | canteen_admin=arwdDxtm/canteen_admin+| item_id:                              +| 
+        |                                  |          | canteen_app_grp=arwd/canteen_admin   |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | vendor_id:                            +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | item_name:                            +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | price:                                +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | is_available:                         +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin | 
+ public | menu_item_item_id_seq            | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+ public | notification                     | table    | canteen_admin=arwdDxtm/canteen_admin+|                                        | 
+        |                                  |          | canteen_app_grp=arw/canteen_admin    |                                        | 
+ public | notification_notification_id_seq | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+ public | order_item                       | table    | canteen_admin=arwdDxtm/canteen_admin+| order_id:                             +| 
+        |                                  |          | canteen_app_grp=ar/canteen_admin     |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | item_id:                              +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | quantity:                             +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | price_at_order:                       +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin | 
+ public | order_item_order_item_id_seq     | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+ public | queue_entry                      | table    | canteen_admin=arwdDxtm/canteen_admin+|                                        | 
+        |                                  |          | canteen_app_grp=arw/canteen_admin    |                                        | 
+ public | queue_entry_queue_id_seq         | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+ public | student                          | table    | canteen_admin=arwdDxtm/canteen_admin+|                                        | 
+        |                                  |          | canteen_app_grp=ar/canteen_admin     |                                        | 
+ public | student_student_id_seq           | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+ public | vendor                           | table    | canteen_admin=arwdDxtm/canteen_admin+| vendor_id:                            +| 
+        |                                  |          | canteen_app_grp=arw/canteen_admin    |   canteen_readonly_grp=r/canteen_admin+| 
+        |                                  |          |                                      | vendor_name:                          +| 
+        |                                  |          |                                      |   canteen_readonly_grp=r/canteen_admin | 
+ public | vendor_vendor_id_seq             | sequence | canteen_admin=rwU/canteen_admin     +|                                        | 
+        |                                  |          | canteen_app_grp=rU/canteen_admin     |                                        | 
+(14 rows)
+
+                       Default access privileges
+     Owner     | Schema |   Type   |         Access privileges         
+---------------+--------+----------+-----------------------------------
+ canteen_admin | public | sequence | canteen_app_grp=rU/canteen_admin
+ canteen_admin | public | table    | canteen_app_grp=arw/canteen_admin
+(2 rows)
+
+       rolname        | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls | rolinherit 
+----------------------+----------+-------------+---------------+----------------+--------------+------------
+ canteen_admin        | f        | f           | t             | f              | f            | t
+ canteen_app          | f        | f           | f             | f              | f            | t
+ canteen_app_grp      | f        | f           | f             | f              | f            | t
+ canteen_readonly     | f        | f           | f             | f              | f            | t
+ canteen_readonly_grp | f        | f           | f             | f              | f            | t
+(5 rows)
+
+      member      |     granted_role     
+------------------+----------------------
+ canteen_app      | canteen_app_grp
+ canteen_readonly | canteen_readonly_grp
+(2 rows)
+
+ database_name | admin_connect | app_connect | app_create_schema | readonly_connect 
+---------------+---------------+-------------+-------------------+------------------
+ canteen_db    | t             | t           | f                 | t
+(1 row)
+
+ schema_name |    role_name     | can_use | can_create 
+-------------+------------------+---------+------------
+ public      | canteen_admin    | t       | t
+ public      | canteen_app      | t       | f
+ public      | canteen_readonly | t       | f
+(3 rows)
+
+   table_name   |     owner     | app_select | app_insert | app_update | app_delete | app_truncate | readonly_full_table_select | readonly_insert | readonly_update | readonly_delete | readonly_truncate 
+----------------+---------------+------------+------------+------------+------------+--------------+----------------------------+-----------------+-----------------+-----------------+-------------------
+ customer_order | canteen_admin | t          | t          | t          | f          | f            | f                          | f               | f               | f               | f
+ menu_item      | canteen_admin | t          | t          | t          | t          | f            | f                          | f               | f               | f               | f
+ notification   | canteen_admin | t          | t          | t          | f          | f            | f                          | f               | f               | f               | f
+ order_item     | canteen_admin | t          | t          | f          | f          | f            | f                          | f               | f               | f               | f
+ queue_entry    | canteen_admin | t          | t          | t          | f          | f            | f                          | f               | f               | f               | f
+ student        | canteen_admin | t          | t          | f          | f          | f            | f                          | f               | f               | f               | f
+ vendor         | canteen_admin | t          | t          | t          | f          | f            | f                          | f               | f               | f               | f
+(7 rows)
+
+   table_name   | column_name | readonly_column_select 
+----------------+-------------+------------------------
+ customer_order | order_id    | t
+ customer_order | status      | t
+ menu_item      | item_id     | t
+ menu_item      | item_name   | t
+ menu_item      | price       | t
+ order_item     | item_id     | t
+ order_item     | quantity    | t
+ student        | email       | f
+ vendor         | email       | f
+ vendor         | vendor_name | t
+(10 rows)
+
+          sequence_name           |     owner     | app_usage | app_select | app_update | readonly_usage 
+----------------------------------+---------------+-----------+------------+------------+----------------
+ customer_order_order_id_seq      | canteen_admin | t         | t          | f          | f
+ menu_item_item_id_seq            | canteen_admin | t         | t          | f          | f
+ notification_notification_id_seq | canteen_admin | t         | t          | f          | f
+ order_item_order_item_id_seq     | canteen_admin | t         | t          | f          | f
+ queue_entry_queue_id_seq         | canteen_admin | t         | t          | f          | f
+ student_student_id_seq           | canteen_admin | t         | t          | f          | f
+ vendor_vendor_id_seq             | canteen_admin | t         | t          | f          | f
+(7 rows)
+
+ app_can_connect_to_postgres_database 
+--------------------------------------
+ f
+(1 row)
+
+[psql exit code: 0]

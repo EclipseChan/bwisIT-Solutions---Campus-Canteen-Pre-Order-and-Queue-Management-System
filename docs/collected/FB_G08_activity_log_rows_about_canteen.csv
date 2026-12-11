@@ -1,0 +1,19 @@
+DATE,TESTER GROUP,PROJECT TESTED,ACTIVITY,RESULT,LINK / NOTES
+2026-11-04,G08,G08,3,Success,
+2026-11-05,G02,G08,4,Success,https://github.com/millerdevera6-glitch/park-it-database.git
+2026-11-06,G11,G08,3,Some issues,https://github.com/karlrobertc-art/BoardTrack.git
+2026-11-06,G11,G08,4,Success,https://github.com/karlrobertc-art/BoardTrack.git
+2026-11-05,G03,G08,4,Failed,https://github.com/swvenz/Project-OJT-RMA-System/tree/ACT-4/db-access-control
+2026-11-06,G05,G08,3,Some issues,G08 Activity 3 test report
+2026-11-06,G10,G08,3,Some issues,https://github.com/kathlenmaecallos11-arch/Restaurant-Online-Ordering-Table-Reservation-System/blob/2f59ad709712f039acee10faf833083278884a15/group%20testing%20report/group%20Testing/Activity-3/g8/testing-output.md
+2026-11-06,G10,G08,4,Some issues,https://github.com/kathlenmaecallos11-arch/Restaurant-Online-Ordering-Table-Reservation-System/blob/835f31440555af5cd3614a032e54f584cdfc7f2a/group%20testing%20report/group%20Testing/Activity-4/g8/testing-output.md
+2026-11-06,G10,G08,5,Success,https://github.com/kathlenmaecallos11-arch/Restaurant-Online-Ordering-Table-Reservation-System/blob/c6fcf0eae12c1ca533dbbeacb48c57dc6cd7f7e6/group%20testing%20report/group%20Testing/Activity-5/g8/testing-output.md
+2026-11-06,G10,G08,6,Some issues,https://github.com/kathlenmaecallos11-arch/Restaurant-Online-Ordering-Table-Reservation-System/blob/7f7a2c738ff0b015162683637e4cf31949968936/group%20testing%20report/group%20Testing/Activity-6/g8/testing-output.md
+2026-11-06,G02,G08,6,Success,https://github.com/millerdevera6-glitch/park-it-database.git
+2026-11-06,G02,G08,5,Success,https://github.com/millerdevera6-glitch/park-it-database
+2026-11-06,G04,G08,4,Success,https://github.com/Nycri/brewpos/tree/main/access-control
+2026-11-06,G04,G08,5,Success,https://github.com/Nycri/brewpos/tree/main/activity-5
+2026-11-06,G04,G08,6,Success,https://github.com/Nycri/brewpos/tree/main/activity-6
+2026-11-06,G05,G08,4,Success,https://github.com/grp05-dba/grp05_lostandfound/tree/main/group-test-results/activity-4/grp08-campus-canteen
+2026-11-06,G05,G08,5,Some issues,https://github.com/grp05-dba/grp05_lostandfound/tree/main/group-test-results/activity-5/grp08-campus-canteen
+2026-11-06,G05,G08,6,Some issues,https://github.com/grp05-dba/grp05_lostandfound/tree/main/group-test-results/activity-6/grp08-campus-canteen
